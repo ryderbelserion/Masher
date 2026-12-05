@@ -1,4 +1,4 @@
-package com.ryderbelserion.fusion.paper.loader.utils;
+package com.ryderbelserion.masher.paper.loader.utils;
 
 import me.lucko.jarrelocator.Relocation;
 import org.jspecify.annotations.NonNull;

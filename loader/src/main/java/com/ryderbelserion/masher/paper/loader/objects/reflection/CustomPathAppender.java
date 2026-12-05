@@ -1,7 +1,7 @@
-package com.ryderbelserion.fusion.paper.loader.objects.reflection;
+package com.ryderbelserion.masher.paper.loader.objects.reflection;
 
-import com.ryderbelserion.fusion.paper.loader.exceptions.DependencyException;
-import com.ryderbelserion.fusion.paper.loader.objects.reflection.types.ClassPathAppender;
+import com.ryderbelserion.masher.paper.loader.exceptions.DependencyException;
+import com.ryderbelserion.masher.paper.loader.objects.reflection.types.ClassPathAppender;
 import java.io.IOException;
 import java.net.MalformedURLException;
 import java.nio.file.Path;

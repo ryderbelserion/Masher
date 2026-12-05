@@ -1,8 +1,8 @@
 package com.ryderbelserion.masher.velocity.enums;
 
-import com.ryderbelserion.fusion.paper.loader.objects.RemoteDependency;
-import com.ryderbelserion.fusion.paper.loader.objects.artifact.DefaultArtifact;
-import com.ryderbelserion.fusion.paper.loader.utils.ParseUtils;
+import com.ryderbelserion.masher.paper.loader.objects.RemoteDependency;
+import com.ryderbelserion.masher.paper.loader.objects.artifact.DefaultArtifact;
+import com.ryderbelserion.masher.paper.loader.utils.ParseUtils;
 import me.lucko.jarrelocator.Relocation;
 import org.jspecify.annotations.NullMarked;
 import java.util.List;

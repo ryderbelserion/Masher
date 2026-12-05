@@ -1,4 +1,4 @@
-package com.ryderbelserion.fusion.paper.loader.objects;
+package com.ryderbelserion.masher.paper.loader.objects;
 
 import java.io.IOException;
 import java.nio.file.Path;

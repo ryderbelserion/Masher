@@ -1,4 +1,4 @@
-package com.ryderbelserion.fusion.paper.loader.objects.reflection.types;
+package com.ryderbelserion.masher.paper.loader.objects.reflection.types;
 
 import java.nio.file.Path;
 

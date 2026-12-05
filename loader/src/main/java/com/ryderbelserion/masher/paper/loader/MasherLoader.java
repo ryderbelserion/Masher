@@ -1,13 +1,13 @@
-package com.ryderbelserion.fusion.paper.loader;
+package com.ryderbelserion.masher.paper.loader;
 
-import com.ryderbelserion.fusion.paper.loader.enums.PlatformType;
-import com.ryderbelserion.fusion.paper.loader.exceptions.DependencyException;
-import com.ryderbelserion.fusion.paper.loader.interfaces.AbstractMasherLoader;
-import com.ryderbelserion.fusion.paper.loader.objects.RemoteDependency;
-import com.ryderbelserion.fusion.paper.loader.objects.RemoteRelocator;
-import com.ryderbelserion.fusion.paper.loader.objects.RemoteRepository;
-import com.ryderbelserion.fusion.paper.loader.objects.artifact.DefaultArtifact;
-import com.ryderbelserion.fusion.paper.loader.objects.reflection.types.ClassPathAppender;
+import com.ryderbelserion.masher.paper.loader.enums.PlatformType;
+import com.ryderbelserion.masher.paper.loader.exceptions.DependencyException;
+import com.ryderbelserion.masher.paper.loader.interfaces.AbstractMasherLoader;
+import com.ryderbelserion.masher.paper.loader.objects.RemoteDependency;
+import com.ryderbelserion.masher.paper.loader.objects.RemoteRelocator;
+import com.ryderbelserion.masher.paper.loader.objects.RemoteRepository;
+import com.ryderbelserion.masher.paper.loader.objects.artifact.DefaultArtifact;
+import com.ryderbelserion.masher.paper.loader.objects.reflection.types.ClassPathAppender;
 import me.lucko.jarrelocator.Relocation;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;

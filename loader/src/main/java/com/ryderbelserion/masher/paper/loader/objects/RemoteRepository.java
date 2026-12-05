@@ -1,7 +1,7 @@
-package com.ryderbelserion.fusion.paper.loader.objects;
+package com.ryderbelserion.masher.paper.loader.objects;
 
-import com.ryderbelserion.fusion.paper.loader.exceptions.DependencyException;
-import com.ryderbelserion.fusion.paper.loader.objects.artifact.DefaultArtifact;
+import com.ryderbelserion.masher.paper.loader.exceptions.DependencyException;
+import com.ryderbelserion.masher.paper.loader.objects.artifact.DefaultArtifact;
 import java.io.IOException;
 import java.net.URI;
 import java.net.http.HttpClient;

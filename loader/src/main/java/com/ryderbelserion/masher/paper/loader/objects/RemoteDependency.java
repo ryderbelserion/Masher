@@ -1,6 +1,6 @@
-package com.ryderbelserion.fusion.paper.loader.objects;
+package com.ryderbelserion.masher.paper.loader.objects;
 
-import com.ryderbelserion.fusion.paper.loader.objects.artifact.DefaultArtifact;
+import com.ryderbelserion.masher.paper.loader.objects.artifact.DefaultArtifact;
 import org.jspecify.annotations.NullMarked;
 
 @NullMarked

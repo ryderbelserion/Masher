@@ -1,4 +1,4 @@
-package com.ryderbelserion.fusion.annotations;
+package com.ryderbelserion.masher.annotations;
 
 import java.lang.annotation.Documented;
 import java.lang.annotation.ElementType;

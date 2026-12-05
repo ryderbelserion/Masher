@@ -1,4 +1,4 @@
-package com.ryderbelserion.fusion.paper.loader.enums;
+package com.ryderbelserion.masher.paper.loader.enums;
 
 public enum PlatformType {
 

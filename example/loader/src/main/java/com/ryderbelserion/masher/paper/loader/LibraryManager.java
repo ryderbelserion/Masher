@@ -1,22 +1,21 @@
 package com.ryderbelserion.masher.paper.loader;
 
-import com.ryderbelserion.fusion.paper.enums.LibraryEnum;
-import com.ryderbelserion.fusion.paper.loader.enums.PlatformType;
-import com.ryderbelserion.fusion.paper.loader.interfaces.AbstractFusionLoader;
-import com.ryderbelserion.fusion.paper.loader.objects.RemoteRepository;
-import com.ryderbelserion.fusion.paper.loader.objects.reflection.CustomPathAppender;
-import com.ryderbelserion.fusion.paper.loader.objects.reflection.types.ClassPathAppender;
-
+import com.ryderbelserion.masher.paper.loader.enums.LibraryEnum;
+import com.ryderbelserion.masher.paper.loader.enums.PlatformType;
+import com.ryderbelserion.masher.paper.loader.interfaces.AbstractMasherLoader;
+import com.ryderbelserion.masher.paper.loader.objects.RemoteRepository;
+import com.ryderbelserion.masher.paper.loader.objects.reflection.CustomPathAppender;
+import com.ryderbelserion.masher.paper.loader.objects.reflection.types.ClassPathAppender;
 import java.nio.file.Path;
 
-public class LibraryManager implements AbstractFusionLoader {
+public class LibraryManager implements AbstractMasherLoader {
 
     private final ClassPathAppender appender;
     private final Object plugin;
     private final Path cache;
     private final Path path;
 
-    private FusionLoader loader;
+    private MasherLoader loader;
 
     public LibraryManager(final Path path, final Object plugin) {
         this.path = path;
@@ -28,7 +27,7 @@ public class LibraryManager implements AbstractFusionLoader {
     }
 
     public void init() {
-        this.loader = new FusionLoader(this, this.plugin);
+        this.loader = new MasherLoader(this, this.plugin);
         this.loader.init();
 
         this.loader.addRepository(RemoteRepository.builder("default", "https://repo.crazycrew.us/releases/", "crazycrew-releases").build());

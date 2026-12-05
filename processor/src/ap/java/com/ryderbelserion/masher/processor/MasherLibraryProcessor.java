@@ -1,8 +1,8 @@
-package com.ryderbelserion.fusion.processor;
+package com.ryderbelserion.masher.processor;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-import com.ryderbelserion.fusion.annotations.Repository;
+import com.ryderbelserion.masher.annotations.Repository;
 import javax.annotation.processing.AbstractProcessor;
 import javax.annotation.processing.Messager;
 import javax.annotation.processing.ProcessingEnvironment;
@@ -18,7 +18,7 @@ import java.io.IOException;
 import java.util.Set;
 
 @SupportedAnnotationTypes({"com.ryderbelserion.fusion.annotations.Repository"})
-public class FusionLibraryProcessor extends AbstractProcessor {
+public class MasherLibraryProcessor extends AbstractProcessor {
 
     private ProcessingEnvironment environment;
     private Gson gson;

@@ -1,7 +1,7 @@
-package com.ryderbelserion.fusion.paper.loader.objects.reflection;
+package com.ryderbelserion.masher.paper.loader.objects.reflection;
 
-import com.ryderbelserion.fusion.paper.loader.MasherBootstrap;
-import com.ryderbelserion.fusion.paper.loader.exceptions.DependencyException;
+import com.ryderbelserion.masher.paper.loader.MasherBootstrap;
+import com.ryderbelserion.masher.paper.loader.exceptions.DependencyException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.lang.reflect.Constructor;

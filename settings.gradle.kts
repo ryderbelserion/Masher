@@ -7,12 +7,12 @@ pluginManagement {
 
 rootProject.name = "Masher"
 
-include("loader")
+include("processor", "loader")
 
 listOf(
     "example/velocity" to "velocity-example",
     "example/paper" to "paper-example",
-    "example/loader" to "paper-loader"
+    "example/loader" to "paper-loader",
 ).forEach {
     includeProject(it.first, it.second)
 }

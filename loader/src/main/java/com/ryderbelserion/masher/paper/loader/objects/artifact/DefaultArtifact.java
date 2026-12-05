@@ -1,6 +1,6 @@
-package com.ryderbelserion.fusion.paper.loader.objects.artifact;
+package com.ryderbelserion.masher.paper.loader.objects.artifact;
 
-import com.ryderbelserion.fusion.paper.loader.exceptions.DependencyException;
+import com.ryderbelserion.masher.paper.loader.exceptions.DependencyException;
 import me.lucko.jarrelocator.Relocation;
 import org.jspecify.annotations.NullMarked;
 

@@ -1,6 +1,6 @@
 package com.ryderbelserion.masher.paper;
 
-import com.ryderbelserion.fusion.paper.loader.MasherBootstrap;
+import com.ryderbelserion.masher.paper.loader.MasherBootstrap;
 import net.kyori.adventure.text.logger.slf4j.ComponentLogger;
 import org.bukkit.plugin.java.JavaPlugin;
 
