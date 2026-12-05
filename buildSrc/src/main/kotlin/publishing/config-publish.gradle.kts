@@ -31,8 +31,8 @@ tasks {
         options.overview("src/main/javadoc/overview.html")
         options.use()
         options.isDocFilesSubDirs = true
-        options.windowTitle("$name ${project.version} API Documentation")
-        options.docTitle("<h1>$name ${project.version} API</h1>")
+        options.windowTitle("$name ${rootProject.version} API Documentation")
+        options.docTitle("<h1>$name ${rootProject.version} API</h1>")
         options.bottom("Copyright © 2025 Ryder Belserion")
         options.linkSource(true)
         options.addBooleanOption("html5", true)
