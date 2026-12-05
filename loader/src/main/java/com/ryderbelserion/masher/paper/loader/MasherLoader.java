@@ -8,6 +8,7 @@ import com.ryderbelserion.masher.paper.loader.objects.RemoteRelocator;
 import com.ryderbelserion.masher.paper.loader.objects.RemoteRepository;
 import com.ryderbelserion.masher.paper.loader.objects.artifact.DefaultArtifact;
 import com.ryderbelserion.masher.paper.loader.objects.reflection.types.ClassPathAppender;
+import com.ryderbelserion.masher.paper.loader.utils.ParseUtils;
 import me.lucko.jarrelocator.Relocation;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
@@ -27,7 +28,7 @@ public final class MasherLoader {
     private final List<RemoteRepository> repositories = new ArrayList<>();
     private final List<RemoteDependency> dependencies = new ArrayList<>();
 
-    private final ClassPathAppender pathAppender;
+    private @Nullable final ClassPathAppender pathAppender;
     private final AbstractMasherLoader loader;
     private final PlatformType platformType;
     private final RemoteRelocator relocator;
@@ -63,15 +64,13 @@ public final class MasherLoader {
             for (final RemoteDependency dependency : dependencies) {
                 final DefaultArtifact artifact = dependency.getArtifact();
 
-                final Path path = this.path.resolve(artifact.getArtifactName());
+                Path path = this.path.resolve(ParseUtils.replacePlaceholders(artifact.getArtifactName(), Map.of("{version}", artifact.getVersion())));
 
                 if (!Files.exists(path) && index.download(dependency, path, this.userAgent)) {
                     this.logger.info("Path %s has successfully been downloaded!".formatted(path));
-
-                    remapDependency(dependency, path);
-                } else {
-                    this.logger.info("Path %s already has been downloaded!".formatted(path));
                 }
+
+                path = remapDependency(dependency, path);
 
                 switch (this.platformType) {
                     case velocity -> {
@@ -86,7 +85,9 @@ public final class MasherLoader {
 
                     case generic, paper -> {
                         try {
-                            this.pathAppender.insert(path);
+                            if (this.pathAppender != null) {
+                                this.pathAppender.insert(path);
+                            }
                         } catch (final Throwable exception) {
                             this.logger.severe("Failed to append %s to the class path with reason %s.".formatted(path, exception.getMessage()));
                         }
@@ -114,9 +115,11 @@ public final class MasherLoader {
 
     private Path remapDependency(final RemoteDependency dependency, final Path path) {
         final DefaultArtifact artifact = dependency.getArtifact();
-        final String artifactName = artifact.getArtifactName();
+        final String artifactName = ParseUtils.replacePlaceholders(artifact.getArtifactName(), Map.of(
+                "{version}", artifact.getVersion()
+        ));
 
-        final Path remappedPath = this.path.resolve(artifactName.replaceFirst(".jar", "-remapped.jar"));
+        final Path remappedPath = this.path.resolve(artifactName.replace(".jar", "-remapped.jar"));
 
         if (Files.exists(remappedPath)) {
             return remappedPath;
@@ -141,8 +144,6 @@ public final class MasherLoader {
 
             return remappedPath;
         } catch (final IOException exception) {
-            exception.printStackTrace();
-
             return path;
         }
     }

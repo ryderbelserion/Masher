@@ -6,6 +6,8 @@ project.group = "${rootProject.group}.velocity"
 
 dependencies {
     implementation(project(":loader"))
+
+    compileOnly(libs.laser.paper)
 }
 
 tasks {

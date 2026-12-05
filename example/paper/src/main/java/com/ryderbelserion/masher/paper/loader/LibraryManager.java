@@ -1,0 +1,61 @@
+package com.ryderbelserion.masher.paper.loader;
+
+import com.ryderbelserion.masher.paper.loader.enums.LibraryEnum;
+import com.ryderbelserion.masher.paper.loader.enums.PlatformType;
+import com.ryderbelserion.masher.paper.loader.interfaces.AbstractMasherLoader;
+import com.ryderbelserion.masher.paper.loader.objects.RemoteRepository;
+import com.ryderbelserion.masher.paper.loader.objects.reflection.types.ClassPathAppender;
+import java.nio.file.Path;
+
+public class LibraryManager implements AbstractMasherLoader {
+
+    private final Object plugin;
+    private final Path cache;
+    private final Path path;
+
+    public LibraryManager(final Path path, final Object plugin) {
+        this.path = path;
+        this.cache = this.path.resolve(".libs");
+        this.plugin = plugin;
+    }
+
+    public void init() {
+        final MasherLoader loader = new MasherLoader(this, this.plugin);
+
+        loader.init();
+
+        loader.addRepository(RemoteRepository.builder("default", "https://repo.crazycrew.us/releases/", "crazycrew-releases").build());
+        loader.addRepository(RemoteRepository.builder("lucko", "https://libraries.luckperms.net/", "luckperms").build());
+
+        for (final LibraryEnum index : LibraryEnum.values()) {
+            loader.addDependency(index.getDependency());
+        }
+
+        loader.load();
+    }
+
+    @Override
+    public ClassPathAppender getAppender() {
+        return null;
+    }
+
+    @Override
+    public Path getParent() {
+        return this.path;
+    }
+
+    @Override
+    public Path getCache() {
+        return this.cache;
+    }
+
+    @Override
+    public String getUserAgent() {
+        return "masher";
+    }
+
+    @Override
+    public PlatformType getType() {
+        return PlatformType.velocity;
+    }
+}

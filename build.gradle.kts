@@ -3,7 +3,7 @@ plugins {
 }
 
 rootProject.group = "com.ryderbelserion.masher"
-rootProject.version = "1.0.0"
+rootProject.version = "1.2.0"
 
 tasks.register("publishLocally") {
     description = "Publishes the library to the local repository!"

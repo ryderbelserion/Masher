@@ -1,5 +1,7 @@
 package com.ryderbelserion.masher.paper;
 
+import com.ryderbelserion.laser.core.objects.keys.LaserKey;
+import com.ryderbelserion.masher.paper.loader.LibraryManager;
 import com.ryderbelserion.masher.paper.loader.MasherBootstrap;
 import net.kyori.adventure.text.logger.slf4j.ComponentLogger;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -16,6 +18,10 @@ public class Masher implements MasherBootstrap {
 
     @Override
     public void onLoad() {
+        final LibraryManager manager = new LibraryManager(this.plugin.getDataPath(), this);
+
+        manager.init();
+
         this.logger.warn("This plugin is now loaded!");
     }
 
@@ -24,6 +30,8 @@ public class Masher implements MasherBootstrap {
         this.plugin.saveResource("config.yml", false);
 
         this.logger.warn("This plugin is now enabled!");
+
+        this.logger.warn("Example: {}", LaserKey.of("example").name());
     }
 
     @Override
