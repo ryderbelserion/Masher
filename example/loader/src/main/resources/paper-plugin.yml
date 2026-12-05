@@ -1,0 +1,10 @@
+name: 'Masher'
+main: 'com.ryderbelserion.masher.paper.MasherPlugin'
+
+version: '1.0.0'
+api-version: '26.3'
+description: 'Masher API Example'
+
+authors: [ ryderbelserion ]
+
+folia-supported: true

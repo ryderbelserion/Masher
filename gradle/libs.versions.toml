@@ -1,0 +1,61 @@
+[versions]
+paperweight = "2.0.0-beta.24" # https://github.com/PaperMC/paperweight
+velocity = "4.2.1-SNAPSHOT" # https://docs.papermc.io/velocity/dev/creating-your-first-plugin/
+run-paper = "3.1.0" # https://github.com/jpenilla/run-task
+paper = "26.3.build.+" # https://github.com/PaperMC/Paper
+
+minecraft = "26.3" # https://minecraft.net
+
+jspecify = "1.0.1" # https://jspecify.dev/docs/using/
+
+fix-javadoc = "1.19" # https://github.com/mfnalex/gradle-fix-javadoc-plugin/
+shadow = "9.6.1" # https://github.com/GradleUp/shadow/
+
+relocator = "1.8" # https://github.com/lucko/jar-relocator
+gson = "2.15.0" # https://github.com/google/gson
+asm = "9.11.1" # https://gitlab.ow2.org/asm/asm
+
+#### Publishing Link
+url = "https://repo.crazycrew.us/releases"
+[libraries]
+# https://github.com/mfnalex/gradle-fix-javadoc-plugin/
+fix-javadoc = { module = "com.jeff-media.fix-javadoc-plugin:com.jeff-media.fix-javadoc-plugin.gradle.plugin", version.ref = "fix-javadoc" }
+
+# https://github.com/PaperMC/paperweight/
+paperweight = { module = "io.papermc.paperweight.userdev:io.papermc.paperweight.userdev.gradle.plugin", version.ref = "paperweight" }
+
+# https://github.com/GradleUp/shadow/
+shadow = { module = "com.gradleup.shadow:shadow-gradle-plugin", version.ref = "shadow" }
+
+# https://github.com/jpenilla/run-task/
+run-velocity = { module = "xyz.jpenilla.run-velocity:xyz.jpenilla.run-velocity.gradle.plugin", version.ref = "run-paper" }
+# https://github.com/jpenilla/run-task
+run-paper = { module = "xyz.jpenilla:run-task", version.ref = "run-paper" }
+
+# https://jspecify.dev/docs/using/
+jspecify = { module = "org.jspecify:jspecify", version.ref = "jspecify" }
+
+# https://docs.papermc.io/velocity/dev/creating-your-first-plugin/
+velocity = { module = "com.velocitypowered:velocity-api", version.ref = "velocity" }
+
+## Runtime Loader
+# https://github.com/lucko/jar-relocator
+relocator = { module = "me.lucko:jar-relocator", version.ref = "relocator" }
+
+# https://github.com/google/gson
+gson = { module = "com.google.code.gson:gson", version.ref = "gson" }
+
+# https://gitlab.ow2.org/asm/asm
+asm = { module = "org.ow2.asm:asm-commons", version.ref = "asm" }
+[bundles]
+build = [
+    "fix-javadoc",
+    "shadow"
+]
+
+paper = [
+    "paperweight",
+
+    "run-velocity",
+    "run-paper"
+]
