@@ -3,8 +3,7 @@ plugins {
     `java-plugin`
 }
 
-project.group = "${rootProject.group}.loader.processor"
-project.version = "1.0.0"
+project.group = "${rootProject.group}.processor"
 
 java {
     sourceSets.named("main").get().resources {

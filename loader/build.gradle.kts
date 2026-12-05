@@ -3,8 +3,7 @@ plugins {
     `shadow-plugin`
 }
 
-project.group = "${rootProject.group}.loader"
-project.version = "1.0.0"
+project.group = "${rootProject.group}.paper.loader"
 
 dependencies {
     api(libs.relocator) {
