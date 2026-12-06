@@ -4,7 +4,6 @@ import com.ryderbelserion.masher.loader.MasherLoader;
 import com.ryderbelserion.masher.loader.enums.PlatformType;
 import com.ryderbelserion.masher.loader.interfaces.AbstractMasherLoader;
 import com.ryderbelserion.masher.loader.objects.RemoteRepository;
-import com.ryderbelserion.masher.loader.objects.reflection.types.ClassPathAppender;
 import com.ryderbelserion.masher.velocity.loader.enums.LibraryEnum;
 import com.velocitypowered.api.plugin.PluginManager;
 import java.nio.file.Path;
@@ -43,11 +42,6 @@ public class LibraryManager implements AbstractMasherLoader {
     @Override
     public void addClassPath(final Object plugin, final Path path) {
         this.pluginManager.addToClasspath(plugin, path);
-    }
-
-    @Override
-    public ClassPathAppender getAppender() {
-        return null;
     }
 
     @Override

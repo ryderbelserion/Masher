@@ -3,7 +3,6 @@ package com.ryderbelserion.masher.loader.interfaces;
 import com.ryderbelserion.masher.loader.enums.PlatformType;
 import com.ryderbelserion.masher.loader.objects.reflection.types.ClassPathAppender;
 import org.jspecify.annotations.Nullable;
-
 import java.nio.file.Path;
 
 public interface AbstractMasherLoader {
@@ -16,7 +15,9 @@ public interface AbstractMasherLoader {
         addClassPath(this, path);
     }
 
-    @Nullable ClassPathAppender getAppender();
+    @Nullable default ClassPathAppender getAppender() { // useless on velocity
+        return null;
+    }
 
     Path getParent();
 

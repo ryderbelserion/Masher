@@ -1,6 +1,7 @@
 package com.ryderbelserion.masher.paper.loader;
 
 import com.ryderbelserion.masher.loader.MasherLoader;
+import com.ryderbelserion.masher.loader.objects.reflection.CustomPathAppender;
 import com.ryderbelserion.masher.paper.loader.enums.LibraryEnum;
 import com.ryderbelserion.masher.loader.enums.PlatformType;
 import com.ryderbelserion.masher.loader.interfaces.AbstractMasherLoader;
@@ -10,13 +11,17 @@ import java.nio.file.Path;
 
 public class LibraryManager implements AbstractMasherLoader {
 
+    private final ClassPathAppender appender;
     private final Object plugin;
     private final Path cache;
     private final Path path;
 
     public LibraryManager(final Path path, final Object plugin) {
+        this.appender = new CustomPathAppender(getClass().getClassLoader());
+
         this.path = path;
         this.cache = this.path.resolve(".libs");
+
         this.plugin = plugin;
     }
 
@@ -37,7 +42,7 @@ public class LibraryManager implements AbstractMasherLoader {
 
     @Override
     public ClassPathAppender getAppender() {
-        return null;
+        return this.appender;
     }
 
     @Override
