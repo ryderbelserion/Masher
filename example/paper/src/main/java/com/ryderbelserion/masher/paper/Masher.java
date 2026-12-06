@@ -2,7 +2,7 @@ package com.ryderbelserion.masher.paper;
 
 import com.ryderbelserion.laser.core.objects.keys.LaserKey;
 import com.ryderbelserion.masher.paper.loader.LibraryManager;
-import com.ryderbelserion.masher.paper.loader.MasherBootstrap;
+import com.ryderbelserion.masher.loader.MasherBootstrap;
 import net.kyori.adventure.text.logger.slf4j.ComponentLogger;
 import org.bukkit.plugin.java.JavaPlugin;
 

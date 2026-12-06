@@ -2,7 +2,7 @@ plugins {
     `config-publish`
 }
 
-project.group = "${rootProject.group}.paper.loader"
+project.group = "${rootProject.group}.loader"
 
 dependencies {
     api(libs.relocator)

@@ -1,4 +1,4 @@
-package com.ryderbelserion.masher.paper.loader.exceptions;
+package com.ryderbelserion.masher.loader.exceptions;
 
 import org.jspecify.annotations.NullMarked;
 

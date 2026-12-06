@@ -1,7 +1,7 @@
-package com.ryderbelserion.masher.paper.loader.interfaces;
+package com.ryderbelserion.masher.loader.interfaces;
 
-import com.ryderbelserion.masher.paper.loader.enums.PlatformType;
-import com.ryderbelserion.masher.paper.loader.objects.reflection.types.ClassPathAppender;
+import com.ryderbelserion.masher.loader.enums.PlatformType;
+import com.ryderbelserion.masher.loader.objects.reflection.types.ClassPathAppender;
 import org.jspecify.annotations.Nullable;
 
 import java.nio.file.Path;

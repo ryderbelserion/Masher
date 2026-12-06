@@ -1,4 +1,4 @@
-package com.ryderbelserion.masher.paper.loader;
+package com.ryderbelserion.masher.loader;
 
 public interface MasherBootstrap {
 

@@ -1,10 +1,11 @@
 package com.ryderbelserion.masher.paper.loader;
 
+import com.ryderbelserion.masher.loader.MasherLoader;
 import com.ryderbelserion.masher.paper.loader.enums.LibraryEnum;
-import com.ryderbelserion.masher.paper.loader.enums.PlatformType;
-import com.ryderbelserion.masher.paper.loader.interfaces.AbstractMasherLoader;
-import com.ryderbelserion.masher.paper.loader.objects.RemoteRepository;
-import com.ryderbelserion.masher.paper.loader.objects.reflection.types.ClassPathAppender;
+import com.ryderbelserion.masher.loader.enums.PlatformType;
+import com.ryderbelserion.masher.loader.interfaces.AbstractMasherLoader;
+import com.ryderbelserion.masher.loader.objects.RemoteRepository;
+import com.ryderbelserion.masher.loader.objects.reflection.types.ClassPathAppender;
 import java.nio.file.Path;
 
 public class LibraryManager implements AbstractMasherLoader {
@@ -20,7 +21,7 @@ public class LibraryManager implements AbstractMasherLoader {
     }
 
     public void init() {
-        final MasherLoader loader = new MasherLoader(this, this.plugin);
+        final com.ryderbelserion.masher.loader.MasherLoader loader = new MasherLoader(this, this.plugin);
 
         loader.init();
 

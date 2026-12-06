@@ -1,14 +1,14 @@
-package com.ryderbelserion.masher.paper.loader;
+package com.ryderbelserion.masher.loader;
 
-import com.ryderbelserion.masher.paper.loader.enums.PlatformType;
-import com.ryderbelserion.masher.paper.loader.exceptions.DependencyException;
-import com.ryderbelserion.masher.paper.loader.interfaces.AbstractMasherLoader;
-import com.ryderbelserion.masher.paper.loader.objects.RemoteDependency;
-import com.ryderbelserion.masher.paper.loader.objects.RemoteRelocator;
-import com.ryderbelserion.masher.paper.loader.objects.RemoteRepository;
-import com.ryderbelserion.masher.paper.loader.objects.artifact.DefaultArtifact;
-import com.ryderbelserion.masher.paper.loader.objects.reflection.types.ClassPathAppender;
-import com.ryderbelserion.masher.paper.loader.utils.ParseUtils;
+import com.ryderbelserion.masher.loader.enums.PlatformType;
+import com.ryderbelserion.masher.loader.exceptions.DependencyException;
+import com.ryderbelserion.masher.loader.interfaces.AbstractMasherLoader;
+import com.ryderbelserion.masher.loader.objects.RemoteDependency;
+import com.ryderbelserion.masher.loader.objects.RemoteRelocator;
+import com.ryderbelserion.masher.loader.objects.RemoteRepository;
+import com.ryderbelserion.masher.loader.objects.artifact.DefaultArtifact;
+import com.ryderbelserion.masher.loader.objects.reflection.types.ClassPathAppender;
+import com.ryderbelserion.masher.loader.utils.ParseUtils;
 import me.lucko.jarrelocator.Relocation;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;

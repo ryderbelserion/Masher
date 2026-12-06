@@ -1,10 +1,10 @@
 package com.ryderbelserion.masher.velocity.loader;
 
-import com.ryderbelserion.masher.paper.loader.MasherLoader;
-import com.ryderbelserion.masher.paper.loader.enums.PlatformType;
-import com.ryderbelserion.masher.paper.loader.interfaces.AbstractMasherLoader;
-import com.ryderbelserion.masher.paper.loader.objects.RemoteRepository;
-import com.ryderbelserion.masher.paper.loader.objects.reflection.types.ClassPathAppender;
+import com.ryderbelserion.masher.loader.MasherLoader;
+import com.ryderbelserion.masher.loader.enums.PlatformType;
+import com.ryderbelserion.masher.loader.interfaces.AbstractMasherLoader;
+import com.ryderbelserion.masher.loader.objects.RemoteRepository;
+import com.ryderbelserion.masher.loader.objects.reflection.types.ClassPathAppender;
 import com.ryderbelserion.masher.velocity.loader.enums.LibraryEnum;
 import com.velocitypowered.api.plugin.PluginManager;
 import java.nio.file.Path;
