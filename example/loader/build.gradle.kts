@@ -5,7 +5,7 @@ plugins {
 project.group = "${rootProject.group}.paper"
 
 dependencies {
-    implementation(project(":loader"))
+    api(project(":loader"))
 }
 
 tasks {

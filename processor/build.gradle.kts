@@ -1,6 +1,5 @@
 plugins {
     `config-publish`
-    `java-plugin`
 }
 
 project.group = "${rootProject.group}.processor"

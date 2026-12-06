@@ -9,16 +9,6 @@ val libs = extensions.getByType(VersionCatalogsExtension::class.java).named("lib
 
 repositories {
     maven("https://papermc.io/repo/repository/maven-public")
-
-    maven("https://repo.extendedclip.com/releases")
-
-    maven("https://repo.momirealms.net/releases")
-
-    maven("https://repo.hibiscusmc.com/releases")
-
-    maven("https://repo.nexomc.com/releases")
-
-    maven("https://repo.oraxen.com/releases")
 }
 
 dependencies {
