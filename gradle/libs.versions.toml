@@ -15,6 +15,8 @@ relocator = "1.8" # https://github.com/lucko/jar-relocator
 gson = "2.15.0" # https://github.com/google/gson
 asm = "9.11.1" # https://gitlab.ow2.org/asm/asm
 
+adventure = "5.2.0" # https://github.com/KyoriPowered/adventure
+fusion = "4.75.0" # https://github.com/ryderbelserion/Fusion
 laser = "1.5.0" # https://github.com/ryderbelserion/Laser
 
 #### Publishing Link
@@ -42,6 +44,13 @@ velocity = { module = "com.velocitypowered:velocity-api", version.ref = "velocit
 
 # https://github.com/ryderbelserion/Fusion
 laser-paper = { module = "com.ryderbelserion.laser:laser-paper", version.ref = "laser" }
+laser-core = { module = "com.ryderbelserion.laser:laser-core", version.ref = "laser" }
+
+# https://github.com/ryderbelserion/Fusion
+fusion-velocity = { module = "com.ryderbelserion.fusion:fusion-velocity", version.ref = "fusion" }
+fusion-kyori = { module = "com.ryderbelserion.fusion:fusion-kyori", version.ref = "fusion" }
+
+kyori-api = { module = "net.kyori:adventure-api", version.ref = "adventure" }
 
 ## Runtime Loader
 # https://github.com/lucko/jar-relocator
