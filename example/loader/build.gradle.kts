@@ -1,11 +1,13 @@
 plugins {
+    id("shadow-plugin")
+
     `paper-plugin`
 }
 
 project.group = "${rootProject.group}.paper"
 
 dependencies {
-    api(project(":loader"))
+    api(project(":loader", configuration = "shadow"))
 }
 
 tasks {
@@ -21,10 +23,6 @@ tasks {
     }
 
     shadowJar {
-        from(project(":masher-paper-example").tasks.shadowJar.get())
-
-        manifest {
-            attributes(mapOf("paperweight-mappings-namespace" to "mojang"))
-        }
+        from(project(":masher-paper-example").tasks.jar.get().archiveFile)
     }
 }

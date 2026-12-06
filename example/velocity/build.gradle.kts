@@ -1,4 +1,6 @@
 plugins {
+    id("shadow-plugin")
+
     `velocity-plugin`
 }
 
@@ -13,6 +15,10 @@ dependencies {
 }
 
 tasks {
+    build {
+        dependsOn(shadowJar)
+    }
+
     runVelocity {
         version(libs.versions.velocity.get())
     }

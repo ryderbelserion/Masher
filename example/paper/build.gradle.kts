@@ -5,13 +5,12 @@ plugins {
 project.group = "${rootProject.group}.paper"
 
 dependencies {
-    implementation(project(":loader"))
-
+    compileOnly(project(":loader"))
     compileOnly(libs.laser.paper)
 }
 
 tasks {
-    shadowJar {
+    jar {
         archiveFileName.set("masher.jarinjar")
     }
 }
