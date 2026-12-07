@@ -6,34 +6,32 @@ plugins {
 }
 
 rootProject.group = "com.ryderbelserion.masher"
-rootProject.version = "1.2.0"
+rootProject.version = "1.2.1"
 
 tasks.register("publishLocally") {
     description = "Publishes the library to the local repository!"
     group = "masher"
 
-    dependsOn(subprojects.filter { !it.name.contains("example") }.map { it.tasks.matching { task -> task.name == "publishToMavenLocal" } })
+    dependsOn(subprojects.map { it.tasks.matching { task -> task.name == "publishToMavenLocal" } })
 }
 
 tasks.register("publish") {
     description = "Publishes the library to the remote repository!"
     group = "masher"
 
-    dependsOn(subprojects.filter { !it.name.contains("example") }.map { it.tasks.matching { task -> task.name == "publish" } })
+    dependsOn(subprojects.map { it.tasks.matching { task -> task.name == "publish" } })
 }
 
 tasks {
-    jar {
+    shadowJar {
         duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 
         subprojects {
             dependsOn(project.tasks.build)
         }
 
-        archiveClassifier = ""
-
         val files = subprojects.filter { it.name == "masher-velocity-example" || it.name == "masher-paper-loader" }.mapNotNull {
-            val file = it.tasks.jar.get().archiveFile
+            val file = it.tasks.shadowJar.get().archiveFile
 
             if (file.isPresent) {
                 zipTree(file.get().asFile)
@@ -65,7 +63,7 @@ tasks {
 
         minecraftVersion(libs.versions.minecraft.get())
 
-        pluginJars.setFrom(rootProject.tasks.jar)
+        pluginJars.setFrom(rootProject.tasks.shadowJar)
 
         runDirectory(rootDir.resolve("run").resolve("paper"))
     }
@@ -73,7 +71,7 @@ tasks {
     runVelocity {
         velocityVersion(libs.versions.velocity.get())
 
-        pluginJars.setFrom(rootProject.tasks.jar)
+        pluginJars.setFrom(rootProject.tasks.shadowJar)
 
         runDirectory(rootDir.resolve("run").resolve("velocity"))
     }

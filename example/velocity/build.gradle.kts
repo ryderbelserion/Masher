@@ -1,25 +1,13 @@
 plugins {
-    id("shadow-plugin")
-
     `velocity-plugin`
 }
 
 project.group = "${rootProject.group}.velocity"
 
 dependencies {
-    implementation(project(":masher-velocity-common"))
-    implementation(project(":loader"))
+    implementation(project(":masher-velocity-common", configuration = "shadow"))
+    implementation(project(":loader", configuration = "shadow"))
 
     compileOnly(libs.fusion.velocity)
     compileOnly(libs.laser.paper)
-}
-
-tasks {
-    build {
-        dependsOn(shadowJar)
-    }
-
-    runVelocity {
-        version(libs.versions.velocity.get())
-    }
 }

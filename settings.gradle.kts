@@ -10,8 +10,8 @@ rootProject.name = "Masher"
 include("processor", "loader")
 
 listOf(
-    //"example/velocity" to "velocity-example",
-    //"example/velocity/test" to "velocity-common",
+    "example/velocity" to "velocity-example",
+    "example/velocity/test" to "velocity-common",
 
     "example/paper" to "paper-example",
     "example/loader" to "paper-loader",

@@ -17,7 +17,7 @@ asm = "9.11.1" # https://gitlab.ow2.org/asm/asm
 
 adventure = "5.2.0" # https://github.com/KyoriPowered/adventure
 fusion = "4.75.0" # https://github.com/ryderbelserion/Fusion
-laser = "1.5.0" # https://github.com/ryderbelserion/Laser
+laser = "1.8.0" # https://github.com/ryderbelserion/Laser
 
 #### Publishing Link
 url = "https://repo.crazycrew.us/releases"

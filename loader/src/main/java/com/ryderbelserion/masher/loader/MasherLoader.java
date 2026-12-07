@@ -76,11 +76,9 @@ public final class MasherLoader {
                     case velocity -> {
                         if (this.plugin == null) {
                             this.loader.addClassPath(path);
-
-                            return;
+                        } else {
+                            this.loader.addClassPath(this.plugin, path);
                         }
-
-                        this.loader.addClassPath(this.plugin, path);
                     }
 
                     case generic, paper -> {

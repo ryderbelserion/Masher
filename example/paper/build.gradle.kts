@@ -10,7 +10,7 @@ dependencies {
 }
 
 tasks {
-    jar {
+    shadowJar {
         archiveFileName.set("masher.jarinjar")
     }
 }

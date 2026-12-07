@@ -40,8 +40,10 @@ public class RemoteRepository {
                 .build();
 
         return this.client.sendAsync(request, HttpResponse.BodyHandlers.ofByteArray()).thenApply(arg -> {
+            final String name = artifact.getArtifactName().replace("{version}", artifact.getVersion());
+
             if (arg.statusCode() != 200) {
-                logger.warning("Failed to resolve response for %s with error code %s, Continuing until we find the dependency!".formatted(artifact.getArtifactName(), arg.statusCode()));
+                logger.warning("Failed to resolve response for %s with error code %s, Continuing until we find the dependency!".formatted(name, arg.statusCode()));
 
                 return false;
             }
@@ -52,7 +54,7 @@ public class RemoteRepository {
             if (!artifact.isValid(digested)) {
                 final HexFormat formatter = HexFormat.of();
 
-                logger.warning("Checksum mismatch for %s: expected %s, got %s (%d bytes)".formatted(artifact.getArtifactName(), formatter.formatHex(artifact.getChecksum()), formatter.formatHex(digested), body.length));
+                logger.warning("Checksum mismatch for %s: expected %s, got %s (%d bytes).".formatted(name, formatter.formatHex(artifact.getChecksum()), formatter.formatHex(digested), body.length));
 
                 return false;
             }
@@ -62,7 +64,7 @@ public class RemoteRepository {
 
                 return true;
             } catch (final IOException exception) {
-                throw new DependencyException("Failed to write %s to %s".formatted(body, path), exception);
+                throw new DependencyException("Failed to write %s to %s.".formatted(body, path), exception);
             }
         }).join();
     }

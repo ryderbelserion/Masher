@@ -7,6 +7,7 @@ import com.ryderbelserion.masher.loader.objects.RemoteRepository;
 import com.ryderbelserion.masher.velocity.loader.enums.LibraryEnum;
 import com.velocitypowered.api.plugin.PluginManager;
 import java.nio.file.Path;
+import java.util.List;
 
 public class LibraryManager implements AbstractMasherLoader {
 
@@ -32,7 +33,15 @@ public class LibraryManager implements AbstractMasherLoader {
         loader.addRepository(RemoteRepository.builder("default", "https://repo.crazycrew.us/releases/", "crazycrew-releases").build());
         loader.addRepository(RemoteRepository.builder("lucko", "https://libraries.luckperms.net/", "luckperms").build());
 
+        final PlatformType type = getType();
+
         for (final LibraryEnum index : LibraryEnum.values()) {
+            final List<PlatformType> types = index.getTypes();
+
+            if (!types.contains(type)) { // do not load dependencies not meant for a specific platform.
+                continue;
+            }
+
             loader.addDependency(index.getDependency());
         }
 

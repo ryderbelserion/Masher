@@ -9,6 +9,11 @@ plugins {
 
 val libs: VersionCatalog = extensions.getByType(VersionCatalogsExtension::class.java).named("libs")
 
+java {
+    withSourcesJar()
+    withJavadocJar()
+}
+
 tasks {
     javadoc {
         val name = rootProject.name

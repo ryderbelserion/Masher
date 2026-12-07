@@ -14,18 +14,17 @@ public enum LibraryEnum {
     laser_velocity(
             "com{}ryderbelserion{}laser",
             "laser-velocity",
-            "1.7.0",
+            "1.8.0",
             "af1ffcce576740cc536df00b144dcc8a037a21155309ade336474c7a76f55d79",
             "laser-velocity-{version}.jar",
-            PlatformType.velocity,
-            ParseUtils.of("com{}ryderbelserion{}fusion{}libs{}laser", "com.ryderbelserion.laser")
+            PlatformType.velocity
     ),
     velocity(
             "com.ryderbelserion.fusion",
             "fusion-velocity",
             "4.75.0",
             "8d601e333c19b6ec005e6e7fc1ddda15a6d74071e5478031dc0f780501b6885f",
-            "fusion-velocity.jar",
+            "fusion-velocity-{version}.jar",
             PlatformType.velocity,
             ParseUtils.of("snakeyaml", "org.yaml"),
             ParseUtils.of("configurate", "org.spongepowered")
@@ -33,7 +32,7 @@ public enum LibraryEnum {
     laser_paper(
             "com{}ryderbelserion{}laser",
             "laser-paper",
-            "1.7.0",
+            "1.8.0",
             "d07ef8b618b7b8eed46bea05c27013e85426c54a65635d9d488cc8a3b7159cfb",
             "laser-paper-{version}.jar",
             PlatformType.paper

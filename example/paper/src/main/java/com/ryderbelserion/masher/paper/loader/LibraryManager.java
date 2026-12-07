@@ -8,6 +8,7 @@ import com.ryderbelserion.masher.loader.interfaces.AbstractMasherLoader;
 import com.ryderbelserion.masher.loader.objects.RemoteRepository;
 import com.ryderbelserion.masher.loader.objects.reflection.types.ClassPathAppender;
 import java.nio.file.Path;
+import java.util.List;
 
 public class LibraryManager implements AbstractMasherLoader {
 
@@ -26,14 +27,22 @@ public class LibraryManager implements AbstractMasherLoader {
     }
 
     public void init() {
-        final com.ryderbelserion.masher.loader.MasherLoader loader = new MasherLoader(this, this.plugin);
+        final MasherLoader loader = new MasherLoader(this, this.plugin);
 
         loader.init();
 
         loader.addRepository(RemoteRepository.builder("default", "https://repo.crazycrew.us/releases/", "crazycrew-releases").build());
         loader.addRepository(RemoteRepository.builder("lucko", "https://libraries.luckperms.net/", "luckperms").build());
 
+        final PlatformType type = getType();
+
         for (final LibraryEnum index : LibraryEnum.values()) {
+            final List<PlatformType> types = index.getTypes();
+
+            if (!types.contains(type)) { // do not load dependencies not meant for a specific platform.
+                continue;
+            }
+
             loader.addDependency(index.getDependency());
         }
 
@@ -62,6 +71,6 @@ public class LibraryManager implements AbstractMasherLoader {
 
     @Override
     public PlatformType getType() {
-        return PlatformType.velocity;
+        return PlatformType.paper;
     }
 }
