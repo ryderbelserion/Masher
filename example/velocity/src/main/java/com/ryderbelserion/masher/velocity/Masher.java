@@ -32,10 +32,18 @@ public class Masher {
 
         manager.init();
 
-        new MasherVelocity().init(new FusionVelocity(
-                this.logger,
-                "masher",
-                this.path
-        ));
+        new MasherVelocity(this).init(null);
+    }
+
+    public ProxyServer getServer() {
+        return this.server;
+    }
+
+    public ComponentLogger getLogger() {
+        return this.logger;
+    }
+
+    public Path getPath() {
+        return this.path;
     }
 }
